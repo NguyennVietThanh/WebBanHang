@@ -57,12 +57,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 
 		poly.store.entity.User appUser = this.userService.findUserByEmail(username);
 		if(appUser == null) {
-			System.out.println("User not found! "+username);
 			throw new UsernameNotFoundException("User " + username + " was not found in database");		
-		}
-		else {
-			System.out.println("User found! "+username);
-			System.out.println("Password: " + appUser.getPassword());
 		}
 		
 		List<String> roleNames = this.roleService.getRoleNames(appUser.getId());
@@ -70,7 +65,6 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 		
 		if(roleNames!=null) {
 			for(String role: roleNames) {
-				System.out.println(role);
 				GrantedAuthority authority = new SimpleGrantedAuthority(role);
 				grandList.add(authority);
 			}

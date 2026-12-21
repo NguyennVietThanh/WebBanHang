@@ -76,6 +76,18 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
 		http.authorizeRequests().antMatchers("/shop/profile/**","/shop/favorite/**" ,"/shop/cart/checkout", "/account", "/account/**", "/rest/favorite/add/**")
 		.access("hasAnyRole('ROLE_USER', 'ROLE_ADMIN', 'ROLE_DIRECTOR')");
 		
+		// REST API: trang ban hang can doc khi chua dang nhap
+		http.authorizeRequests().antMatchers(HttpMethod.GET, "/rest/province", "/rest/district/**", "/rest/ward/**",
+				"/rest/comment/form/product/**", "/rest/favorite/*").permitAll();
+
+		// REST API: chi danh cho nguoi dung da dang nhap
+		http.authorizeRequests().antMatchers("/rest/user/account/**", "/rest/address/**", "/rest/update/**",
+				"/rest/favorite/**", "/rest/discount/apply/**").authenticated();
+		http.authorizeRequests().antMatchers(HttpMethod.POST, "/rest/comment/form").authenticated();
+
+		// REST API con lai (san pham, don hang, nhan vien, thong ke, upload...) chi danh cho quan tri
+		http.authorizeRequests().antMatchers("/rest/**").access("hasAnyRole('ROLE_ADMIN', 'ROLE_DIRECTOR')");
+
 		// Các trang không yêu cầu login
 		http.authorizeRequests().anyRequest().permitAll();
 
